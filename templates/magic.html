@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magic</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23222'/><text x='50' y='69' font-size='56' text-anchor='middle' fill='%23e9ecef' font-family='Arial,sans-serif'>M</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/magic.css') }}">
+</head>
+<body class="magic-page">
+
+  <div class="game-wrap" id="gameWrap">
+
+    <!-- ==================== HUD ==================== -->
+    <header class="game-hud">
+      <div class="hud-inner">
+        <div class="hud-player">
+          <img class="hud-avatar" src="{{ avatar_url }}" alt="Аватар">
+          <div class="hud-player-text">
+            <span class="hud-name">{{ user_name }}</span>
+            <span class="hud-visits">Визит №{{ visits }}</span>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Очки</span>
+            <span id="score" class="hud-stat-value">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Время</span>
+            <span id="timer" class="hud-stat-value">22</span>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('index') }}">
+            <i class="bi bi-house-door me-1"></i>Домой
+          </a>
+          <a class="btn btn-sm btn-outline-light" href="{{ url_for('logout') }}">
+            <i class="bi bi-box-arrow-right me-1"></i>Выйти
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== ПОЛЕ 3×3 ==================== -->
+    <main class="board-area">
+      <div class="board" id="board">
+        {% for i in range(9) %}
+        <div class="hole" data-index="{{ i }}" role="button" tabindex="-1" aria-label="Норка {{ i + 1 }}">
+          <div class="mole">
+            <img class="mole-avatar" src="{{ avatar_url }}" alt="{{ user_name }}" draggable="false">
+            <span class="mole-name">{{ user_name }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </main>
+
+    <!-- ==================== МОЛОТОК ==================== -->
+    <div class="hammer" id="hammer" aria-hidden="true">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="h-handle" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9a15f"/>
+            <stop offset="1" stop-color="#8a5a2b"/>
+          </linearGradient>
+          <linearGradient id="h-head" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4f8fc"/>
+            <stop offset="0.5" stop-color="#c3ccd6"/>
+            <stop offset="1" stop-color="#8b97a3"/>
+          </linearGradient>
+        </defs>
+        <!-- рукоятка -->
+        <rect x="52" y="45" width="16" height="70" rx="8" fill="url(#h-handle)"/>
+        <rect x="57" y="52" width="6" height="56" rx="3" fill="#a06a37" opacity="0.45"/>
+        <!-- голова -->
+        <rect x="24" y="22" width="72" height="30" rx="10" fill="url(#h-head)"/>
+        <rect x="24" y="22" width="16" height="30" rx="8" fill="#eef3f8"/>
+        <rect x="84" y="22" width="12" height="30" rx="6" fill="#7c8794"/>
+        <rect x="40" y="30" width="34" height="6" rx="3" fill="#ffffff" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- Слой для всплывающих «+1» / «+3» -->
+    <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+    <!-- ==================== СТАРТ ==================== -->
+    <div class="overlay show" id="startOverlay">
+      <div class="overlay-card">
+        <h1 class="h3 mb-2">Magic</h1>
+        <p class="text-body-secondary mb-4">
+          Раунд длится 22 секунды. Босс даёт +3 очка.
+        </p>
+        <button id="startBtn" class="btn btn-accent btn-lg w-100">Начать</button>
+      </div>
+    </div>
+
+    <!-- ==================== ИТОГ РАУНДА ==================== -->
+    <div class="overlay" id="endOverlay">
+      <div class="overlay-card">
+        <h2 class="h3 mb-2" id="endTitle">Раунд завершён</h2>
+        <p class="end-score mb-4">
+          <span id="endScore">0</span> <span id="endPointsWord">очков</span>
+        </p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+          <button id="againBtn" class="btn btn-accent btn-lg">Сыграть ещё</button>
+          <a href="{{ url_for('index') }}" class="btn btn-outline-light btn-lg">На главную</a>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="overlay show">
+        <div class="overlay-card">
+          <h2>Нужен JavaScript</h2>
+          <p>Чтобы продолжить, включите JavaScript в браузере.</p>
+        </div>
+      </div>
+    </noscript>
+
+  </div>
+
+  <!-- Данные для JS (имя и аватар приходят из Flask-сессии) -->
+  <script>
+    window.GAME_DATA = {
+      name: {{ user_name | tojson }},
+      avatar: {{ avatar_url | tojson }},
+      visits: {{ visits | tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/magic.js') }}"></script>
+</body>
+</html>

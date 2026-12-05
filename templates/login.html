@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23222'/><text x='50' y='69' font-size='56' text-anchor='middle' fill='%23e9ecef' font-family='Arial,sans-serif'>M</text></svg>">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body class="login-page">
+
+  <div class="container py-4">
+    <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-light">
+      <i class="bi bi-arrow-left me-1"></i>На главную
+    </a>
+  </div>
+
+  <main class="container d-flex justify-content-center align-items-start pb-5">
+    <div class="login-card card shadow border-0">
+      <div class="card-body p-4 p-md-5">
+
+        <div class="text-center mb-4">
+          <h1 class="h3 mb-1">Вход</h1>
+          <p class="text-body-secondary mb-0">Войдите, чтобы продолжить.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category if category in ['success','warning','danger','info'] else 'info' }} py-2" role="alert">
+                {{ message }}
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <!-- ---------- Яндекс ID ---------- -->
+        <a href="{{ url_for('login_yandex') }}"
+           class="btn btn-yandex w-100 btn-lg d-flex align-items-center justify-content-center gap-2 {% if not yandex_enabled %}disabled{% endif %}"
+           {% if not yandex_enabled %}aria-disabled="true" tabindex="-1"{% endif %}>
+          <span class="yandex-badge">Я</span>
+          Войти через Яндекс ID
+        </a>
+        {% if not yandex_enabled %}
+          <p class="text-warning small mt-2 mb-0 text-center">
+            Яндекс ID пока не настроен (<code>CLIENT_ID</code> / <code>CLIENT_SECRET</code>).
+            Используйте демо-режим.
+          </p>
+        {% endif %}
+
+        <div class="d-flex align-items-center gap-3 my-4">
+          <hr class="flex-grow-1 m-0">
+          <span class="text-body-secondary small">или</span>
+          <hr class="flex-grow-1 m-0">
+        </div>
+
+        <!-- ---------- Демо-режим ---------- -->
+        <h2 class="h6 text-center mb-3">Демо-режим</h2>
+        <form method="post" action="{{ url_for('login_demo') }}">
+          <div class="mb-3">
+            <label for="name" class="form-label">Имя</label>
+            <input type="text" class="form-control form-control-lg" id="name" name="name"
+                   maxlength="40" placeholder="Имя" autocomplete="nickname" required>
+          </div>
+
+          <div class="mb-3">
+            <span class="form-label d-block">Аватар</span>
+            <div class="avatar-grid">
+              {% for avatar in fallback_avatars %}
+                <label class="avatar-choice">
+                  <input type="radio" name="avatar" value="{{ avatar.file }}"
+                         {% if loop.first %}checked{% endif %}>
+                  <span class="avatar-card">
+                    <img src="{{ url_for('static', filename=avatar.file) }}" alt="Аватар {{ loop.index }}">
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-lg w-100">
+            Демо-режим (без OAuth)
+          </button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

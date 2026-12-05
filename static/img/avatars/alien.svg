@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Пришелец">
+  <defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="120" height="120" fill="#0f3d2e"/>
+    <path d="M40 36 q-10 -18 -22 -12" stroke="#7ee787" stroke-width="4" fill="none"/>
+    <circle cx="16" cy="22" r="5" fill="#ffd166"/>
+    <path d="M80 36 q10 -18 22 -12" stroke="#7ee787" stroke-width="4" fill="none"/>
+    <circle cx="104" cy="22" r="5" fill="#ffd166"/>
+    <ellipse cx="60" cy="68" rx="36" ry="42" fill="#7ee787"/>
+    <ellipse cx="44" cy="64" rx="13" ry="17" fill="#0b1f17" transform="rotate(-15 44 64)"/>
+    <ellipse cx="76" cy="64" rx="13" ry="17" fill="#0b1f17" transform="rotate(15 76 64)"/>
+    <circle cx="40" cy="58" r="4" fill="#fff"/>
+    <circle cx="72" cy="58" r="4" fill="#fff"/>
+    <path d="M52 90 q8 6 16 0" fill="none" stroke="#0b1f17" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

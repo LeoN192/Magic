@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Тарануха Леонид — персональная страница</title>
+  <meta name="description" content="Персональная страница Таранухи Леонида Антоновича — студента СПбГУ, программная инженерия. Интересы, биография, проекты и контакты.">
+  <meta name="author" content="Тарануха Леонид Антонович">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Тарануха Леонид — персональная страница">
+  <meta property="og:description" content="Студент СПбГУ, программная инженерия. Интересы, биография, проекты и контакты.">
+  <meta property="og:image" content="{{ url_for('static', filename='img/my-photo.PNG', _external=True) }}">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Иконка вкладки -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+
+  <!-- Стили -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/custom.css') }}">
+</head>
+<body>
+
+  <!-- ==================== НАВИГАЦИЯ ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#home">
+        <i class="bi bi-code-square me-1"></i>Леонид Тарануха
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Образование</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bio">Биография</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests">Интересы</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Проекты</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+          <li class="nav-item ms-lg-3 my-2 my-lg-0">
+            <a class="btn btn-accent btn-sm px-3 w-100" href="{{ url_for('magic') }}">Magic</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== HERO / ГЛАВНАЯ ==================== -->
+    <header id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-md-5 text-center">
+            <img src="{{ url_for('static', filename='img/my-photo.PNG') }}" alt="Фотография Таранухи Леонида Антоновича" class="hero-photo">
+          </div>
+          <div class="col-md-7">
+            <span class="badge rounded-pill text-bg-success mb-3">Студент 2 курса СПбГУ</span>
+            <h1 class="hero-name display-5 mb-2">Тарануха Леонид Антонович</h1>
+            <p class="hero-subtitle fs-4 mb-3">Программная инженерия · Математико-механический факультет</p>
+            <p class="text-body-secondary fs-5 mb-4">
+              Учусь в Санкт-Петербургском государственном университете. Люблю структуры данных,
+              ботанику и звёздное небо — а ещё интересуюсь тем, как устроен человек и его прошлое.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="{{ url_for('magic') }}" class="btn btn-accent btn-lg px-4">Magic</a>
+              <a href="#projects" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-code-slash me-2"></i>Мои проекты
+              </a>
+              <a href="#contacts" class="btn btn-outline-light btn-lg px-4">
+                <i class="bi bi-envelope me-2"></i>Связаться
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== ОБРАЗОВАНИЕ ==================== -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title text-center">Образование</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="card card-hover shadow h-100">
+              <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-start gap-4">
+                  <div class="fs-1 text-success">
+                    <i class="bi bi-mortarboard-fill"></i>
+                  </div>
+                  <div>
+                    <h3 class="h4 mb-1">Санкт-Петербургский государственный университет</h3>
+                    <p class="text-success mb-1 fw-semibold">Математико-механический факультет</p>
+                    <p class="text-body-secondary mb-3">Направление «Программная инженерия», 2 курс</p>
+                    <p class="mb-0">
+                      Изучаю алгоритмы и структуры данных, объектно-ориентированное и функциональное
+                      программирование, дискретную математику и архитектуру вычислительных систем.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== БИОГРАФИЯ ==================== -->
+    <section id="bio">
+      <div class="container">
+        <h2 class="section-title text-center">Биография</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="card shadow">
+              <div class="card-body p-4 p-md-5">
+                <p>
+                  Я родился <strong>16 апреля 2008 года</strong> в селе Лебяжье рядом с городом Барнаул.
+                  Рос в дружелюбной атмосфере: у нас был свой огород, хорошие соседи и друзья.
+                  Учился в школе в посёлке Южном, прямо рядом с селом.
+                </p>
+                <p>
+                  До 7 класса относился к учёбе равнодушно, но затем взялся за голову и начал хорошо
+                  учиться. Окончил школу с <strong>золотой медалью</strong> и <strong>100 баллами за ЕГЭ
+                  по информатике</strong>.
+                </p>
+                <p class="mb-0">
+                  В детстве научился плавать в поселковом бассейне и какое-то время увлекался футболом.
+                  С семьёй часто ездили в соседний Горный Алтай и летали в разные страны.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ИНТЕРЕСЫ ==================== -->
+    <section id="interests">
+      <div class="container">
+        <h2 class="section-title text-center">Интересы и увлечения</h2>
+        <div class="row g-4 justify-content-center">
+          <div class="col-6 col-md-3">
+            <div class="card card-hover h-100 text-center shadow-sm">
+              <div class="card-body d-flex flex-column align-items-center p-4">
+                <i class="bi bi-flower1 interest-icon mb-3"></i>
+                <h3 class="h6 mb-1">Ботаника</h3>
+                <p class="text-body-secondary small mb-0">Выращивание растений и наблюдение за живой природой</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card card-hover h-100 text-center shadow-sm">
+              <div class="card-body d-flex flex-column align-items-center p-4">
+                <i class="bi bi-people interest-icon mb-3"></i>
+                <h3 class="h6 mb-1">Антропология</h3>
+                <p class="text-body-secondary small mb-0">Как устроен человек и чем жили люди в прошлом</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card card-hover h-100 text-center shadow-sm">
+              <div class="card-body d-flex flex-column align-items-center p-4">
+                <i class="bi bi-gem interest-icon mb-3"></i>
+                <h3 class="h6 mb-1">Археология</h3>
+                <p class="text-body-secondary small mb-0">Артефакты и культуры, оставленные древними цивилизациями</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card card-hover h-100 text-center shadow-sm">
+              <div class="card-body d-flex flex-column align-items-center p-4">
+                <i class="bi bi-stars interest-icon mb-3"></i>
+                <h3 class="h6 mb-1">Астрономия</h3>
+                <p class="text-body-secondary small mb-0">Звёзды, планеты и устройство Вселенной</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПРОЕКТЫ ==================== -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title text-center">Проекты</h2>
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="card card-hover shadow h-100">
+              <div class="card-body p-4 p-md-5">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                  <div>
+                    <h3 class="h4 mb-1">
+                      <i class="bi bi-diagram-3 text-success me-2"></i>AVLSet
+                    </h3>
+                    <p class="text-success fw-semibold mb-0">Модуль для библиотеки QTreeFSharp</p>
+                  </div>
+                  <span class="badge text-bg-secondary project-badge">2 семестр</span>
+                </div>
+                <p class="mb-3">
+                  Написал модуль <strong>AVLSet</strong> — реализацию множества на основе
+                  самобалансирующегося АВЛ-дерева — для библиотеки <strong>QTreeFSharp</strong>
+                  в рамках проекта <strong>Lamagraph</strong>. Модуль написан на F# и предназначен
+                  для эффективного хранения и поиска уникальных значений.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-primary">F#</span>
+                  <span class="badge text-bg-primary">АВЛ-дерево</span>
+                  <span class="badge text-bg-primary">Структуры данных</span>
+                  <span class="badge text-bg-primary">QTreeFSharp</span>
+                  <span class="badge text-bg-primary">Lamagraph</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== КОНТАКТЫ ==================== -->
+    <section id="contacts" class="pb-5">
+      <div class="container">
+        <h2 class="section-title text-center">Контакты</h2>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <a href="tel:+79132371087" class="contact-link">
+              <div class="card card-hover h-100 text-center shadow-sm">
+                <div class="card-body p-4">
+                  <i class="bi bi-telephone-fill interest-icon mb-3"></i>
+                  <h3 class="h6 mb-1">Телефон</h3>
+                  <p class="text-body-secondary mb-0">+7 913 237-10-87</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="mailto:leonid.taranukha777@gmail.com" class="contact-link">
+              <div class="card card-hover h-100 text-center shadow-sm">
+                <div class="card-body p-4">
+                  <i class="bi bi-envelope-fill interest-icon mb-3"></i>
+                  <h3 class="h6 mb-1">Почта</h3>
+                  <p class="text-body-secondary mb-0 text-break">leonid.taranukha777@gmail.com</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="https://github.com/LeoN192" target="_blank" rel="noopener" class="contact-link">
+              <div class="card card-hover h-100 text-center shadow-sm">
+                <div class="card-body p-4">
+                  <i class="bi bi-github interest-icon mb-3"></i>
+                  <h3 class="h6 mb-1">GitHub</h3>
+                  <p class="text-body-secondary mb-0">github.com/LeoN192</p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="https://github.com/LeoN192" target="_blank" rel="noopener" class="btn btn-accent btn-lg px-4">
+            <i class="bi bi-github me-2"></i>Открыть профиль на GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="footer py-4 mt-5">
+    <div class="container text-center text-body-secondary">
+      <p class="mb-1">© 2026 Тарануха Леонид Антонович</p>
+      <p class="mb-0 small">
+        Сайт работает на Flask · Вёрстка — Bootstrap 5 и тема Darkly (Bootswatch).
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Bootstrap -->
+  <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Кактус">
+  <defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="120" height="120" fill="#0f3d2e"/>
+    <path d="M40 96 h40 l-6 16 h-28 z" fill="#b4653a"/>
+    <rect x="36" y="90" width="48" height="10" rx="3" fill="#c9774a"/>
+    <rect x="48" y="30" width="24" height="64" rx="12" fill="#3fb950"/>
+    <rect x="30" y="46" width="16" height="10" rx="5" fill="#3fb950"/>
+    <rect x="30" y="46" width="10" height="30" rx="5" fill="#3fb950"/>
+    <rect x="74" y="56" width="16" height="10" rx="5" fill="#3fb950"/>
+    <rect x="80" y="56" width="10" height="26" rx="5" fill="#3fb950"/>
+    <circle cx="54" cy="56" r="3" fill="#0b1f17"/>
+    <circle cx="66" cy="56" r="3" fill="#0b1f17"/>
+    <path d="M54 66 q6 5 12 0" fill="none" stroke="#0b1f17" stroke-width="3" stroke-linecap="round"/>
+    <path d="M50 42 l-3 -5 M58 38 l0 -6 M66 42 l3 -5" stroke="#a7f3c0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

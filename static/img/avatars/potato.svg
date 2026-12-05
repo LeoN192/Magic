@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Картошка">
+  <defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="120" height="120" fill="#7a5a2e"/>
+    <path d="M62 20 c30 0 50 18 46 46 c-4 30 -26 40 -52 38 c-24 -2 -40 -18 -38 -42 c2 -26 18 -42 44 -42 z" fill="#c98b4b"/>
+    <circle cx="46" cy="58" r="6" fill="#3a2410"/>
+    <circle cx="76" cy="58" r="6" fill="#3a2410"/>
+    <path d="M48 78 q14 12 28 0" fill="none" stroke="#3a2410" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="33" cy="72" r="5" fill="#e8a87c" opacity="0.85"/>
+    <circle cx="89" cy="72" r="5" fill="#e8a87c" opacity="0.85"/>
+  </g>
+</svg>

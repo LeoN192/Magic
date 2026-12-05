@@ -1,0 +1,153 @@
+/* ============================================================
+   custom.css — собственные стили поверх темы Darkly
+   Небольшие доработки, чтобы страница выглядела живее.
+   ============================================================ */
+
+:root {
+  --accent: #00bc8c;          /* зелёный акцент из темы Darkly */
+  --accent-soft: rgba(0, 188, 140, 0.15);
+}
+
+/* Плавная прокрутка по якорям + отступ под фиксированный navbar */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* -------------------- Секции -------------------- */
+section {
+  padding: 80px 0;
+}
+
+.section-title {
+  position: relative;
+  padding-bottom: 0.75rem;
+  margin-bottom: 2.5rem;
+  font-weight: 600;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* -------------------- Hero -------------------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 90px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(0, 188, 140, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 5%, rgba(55, 90, 127, 0.35), transparent 45%);
+}
+
+.hero-photo {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.55);
+  transition: transform 0.3s ease;
+}
+
+.hero-photo:hover {
+  transform: scale(1.03);
+}
+
+.hero-name {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* -------------------- Карточки -------------------- */
+.card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* Иконки в карточках интересов */
+.interest-icon {
+  font-size: 2.6rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* Иконки в контактах */
+.contact-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.contact-link:hover {
+  color: inherit;
+}
+
+/* -------------------- Проект -------------------- */
+.project-badge {
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+/* -------------------- Кнопки -------------------- */
+.btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #0f1115;
+  font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+  background-color: #00d69f;
+  border-color: #00d69f;
+  color: #0f1115;
+}
+
+/* -------------------- Футер -------------------- */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* -------------------- Адаптив -------------------- */
+@media (max-width: 767.98px) {
+  .hero {
+    text-align: center;
+    padding-top: 110px;
+  }
+
+  .hero-photo {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 1.5rem;
+  }
+
+  section {
+    padding: 56px 0;
+  }
+}

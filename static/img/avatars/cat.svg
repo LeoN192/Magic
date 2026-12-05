@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Кот в очках">
+  <defs><clipPath id="c"><circle cx="60" cy="60" r="60"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="120" height="120" fill="#f6a623"/>
+    <polygon points="28,44 33,12 55,33" fill="#ffcf7a"/>
+    <polygon points="92,44 87,12 65,33" fill="#ffcf7a"/>
+    <polygon points="34,37 37,22 48,34" fill="#ff9b9b"/>
+    <polygon points="86,37 83,22 72,34" fill="#ff9b9b"/>
+    <circle cx="60" cy="68" r="40" fill="#ffcf7a"/>
+    <rect x="25" y="56" width="31" height="16" rx="4" fill="#222"/>
+    <rect x="64" y="56" width="31" height="16" rx="4" fill="#222"/>
+    <rect x="52" y="61" width="16" height="5" fill="#222"/>
+    <path d="M60 82 l-6 5 h12 z" fill="#c96a4a"/>
+    <path d="M48 90 q12 10 24 0" fill="none" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 80 h18 M18 88 h18 M84 80 h18 M84 88 h18" stroke="#7a4a2a" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

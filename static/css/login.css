@@ -1,0 +1,110 @@
+/* ============================================================
+   login.css — экран входа (минимальное оформление)
+   ============================================================ */
+
+.login-page {
+  min-height: 100vh;
+  background: #1b1d21;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 520px;
+  background: #24262b;
+  border-radius: 1rem;
+}
+
+/* Кнопка Яндекса */
+.btn-yandex {
+  background-color: #fc3f1d;
+  border-color: #fc3f1d;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-yandex:hover,
+.btn-yandex:focus {
+  background-color: #e0350f;
+  border-color: #e0350f;
+  color: #fff;
+}
+
+.btn-yandex.disabled {
+  opacity: 0.55;
+}
+
+.yandex-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  color: #fc3f1d;
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Выбор аватара */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.avatar-choice {
+  margin: 0;
+  cursor: pointer;
+}
+
+.avatar-choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.avatar-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.8rem;
+  background: #202227;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.avatar-choice:hover .avatar-card {
+  border-color: rgba(0, 188, 140, 0.5);
+}
+
+.avatar-choice input:checked + .avatar-card {
+  border-color: var(--accent, #00bc8c);
+  background: rgba(0, 188, 140, 0.1);
+}
+
+.avatar-choice input:focus-visible + .avatar-card {
+  outline: 2px solid var(--accent, #00bc8c);
+  outline-offset: 2px;
+}
+
+.avatar-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #1b1b1b;
+}
+
+@media (min-width: 576px) {
+  .avatar-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .avatar-card img {
+    width: 48px;
+    height: 48px;
+  }
+}
